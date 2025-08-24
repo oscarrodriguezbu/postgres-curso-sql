@@ -1,0 +1,21 @@
+COMANDOS USADOS EN TABLE PLUS:
+
+CTRL + E en  table PLUS para abrir un tab de comandos sql y CTRL + W para cerrarlo
+
+PARA EJECUTAR ALGO SE NECESITA SELECCIONAR EL PEDAZO DE CODIGO Y EJECUTAR EL COMANDO CORRESPONDIENTE
+
+CTRL + ENTER para ejecutar un comando
+
+CTRL + R para hacer refresh para ver cambios
+
+CTRL + S para guardar o hacer commint en table Plus
+
+CTRL + Z par revertir cambios o hacer rollback
+
+CTRL + I para que las palabras reservadas se vean bien y sea facil de leer
+
+
+
+
+----------------------------------------------------
+

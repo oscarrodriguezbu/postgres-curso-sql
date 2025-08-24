@@ -1,0 +1,322 @@
+SQL DESDE CERO:
+
+Opcionales recomendadas:
+Docker Desktop
+Table Plus o DBeaber
+Visual Studio Code
+
+Descargar imágenes de Docker
+
+docker pull postgres:15.3
+docker pull dpage/pgadmin4
+
+
+- Se recomienda usar docker con table plus, sino entonces neonTech y por ultimo el postgres de toda la vida por lo que es mas complicado de instalar
+
+- Una de las ventajas de neonTech es que da codigo para trabajar con prisma, javascript etc de forma muy similar a como lo hace postman
+
+- Para usar el postres en docker hay que crear un archivo docker-compose.yml donde esta la configuracion del docker para levantar la imagen
+
+- CTRL + S para guardar o hacer commint en table Plus
+
+- En el docker se puede hacer clic en uno de los contenedores y abrira el link http://localhost:8080/browser/
+con esto se trabaja en posgres con pgadmin4.
+
+- Comilla sencilla para algun valor string y comilla doble hace referencia a una tablas
+
+- Los comandos del table plus en el pdf hay que quitarle las comillas donde estan las tablas y nombres de columnas por ejemplo
+
+- 
+
+
+-----------------------------------
+Seccion 3 Generalidades y primeros pasos
+Puntualmente veremos:
+
+- Queries
+- Creación de tablas
+- Drop / Truncate
+    - SELECT
+    - INSERT
+    - DELETE
+    - UPDATE
+
+- Funciones y operadores como:
+    - Substring
+    - Position
+    - Concat
+    - ||
+
+- Constrains básicos
+
+- Serial
+
+La idea principal es tener nuestra introducción en un ambiente controlado que nos permita jugar y aprender desde cero y poco a poco, ir escribiendo sentencias más específicas.
+
+
+
+Notas:
+- Al crear tablas no dejar comas si no hay nada abajo
+- Las consultas son case sensitive
+- En LIKE el simbol % es un comodin que es como un indicador de los caracteres que quiero traer
+- Nombre tenga 3 letras y las últimas 2 tienen que ser "om"
+    WHERE 'name' LIKE '_om'; // Tom
+- Con database reales, configurar el auto commit en off para guardar manualmente en caso tal se haya hecho una transaccion como una eliminacion indeseada
+- Truncate es para eliminar registros y el drop es para eliminar la tabla
+- Las funciones como upper para convertir un string a mayusuculas se escriben con mayusuculas para identificar que son funciones
+- as es para colocarle un alias al resultado de una funcion, por ejemplo si un string se convierte a mayusuculas y se desea acceder a ese valor nuevo
+- se puede colocar constantes: (20 * 2 ) as constantes
+- CONCAT (id, ' ', name ) para concatenar dos campos
+- se pueda concatenar con || tambien
+- Substring es para cortar un string. SUBSTRING (name, 0 , 5) ==>  columna, inicio, fin
+- Substring es muy util para separar strings como un nombre y luego quiero sacar el primer nombre y el apellido
+- Si no se usa en where entonces los cambios como el update o el delete se hace en todos los resgistros
+
+-----------------------------------
+Seccion 4 Funciones agregadas - agrupaciones y ordenamiento
+Puntualmente veremos:
+- Aggregation Functions
+    - Count
+    - Min
+    - Max
+    - Avg
+- Group By
+- Round
+- Between
+- Introducción a subqueries
+- Distinct
+- Agrupaciones por partes de strings
+
+
+Notas:
+- DDL es data definition language (create, alter, drop, truncate)
+- DML data manipulation language (insert, delete, update)
+- DQL data query language (select)
+- El select tiene un orden de escritura
+
+-----------------------------------
+Seccion 5 Intermedio - Relaciones, llaves y Constrains
+- Exposición sobre las relaciones de bases de datos 
+- Exposición sobre las llaves y diferentes tipos de llaves 
+- Checks de columnas y tablas 
+- Indices 
+- Llaves foráneas 
+- Restricciones con las relaciones 
+- Eliminaciones y actualizaciones en cascada 
+- Otros tipos de acciones automáticas
+
+
+Notas:
+- Relacion muchos a muchos llevan una tabla intermedia
+- Relacion a si mismo, por ejemplo una tabla usuario que tiene un campo de modificado por y se le coloca el id del usuario que modificó ese usuario
+- Hay muchod tipos de llaves: primary, super, candidtate, foreign, composite
+- En llaves foraneas no confiar en llaves de terceros, implementar una propia
+- candidtate key son los datos que pueden ser posiblmente llaves unicas
+- superkey es como una concatenciacion por ejemplo entre el id y el nombre del usuario
+- Las llaves foraneas deben tener las misma caracteristicas en ambas tablas
+- composite key, una llave primaria tiene mas de un atributo
+
+-----------------------------------
+Seccion 6 Intermedio - Separacion de data en otras tablas
+Actualizaciones masivas
+- Creación y volcado de información
+- Alteración de índices y checks
+- Eliminación de checks
+- Modificación de columnas mediante GUI y manualmente
+- Creación de tablas
+- Relaciones
+
+-----------------------------------
+Seccion 7 Joins Uniones
+- Unions
+- Conteos
+- Joins
+    - Inner 
+    - Left  
+    - Right 
+    - Outer 
+    - Ful   
+
+Notas:
+- Se recomienda colocar alias a,b y c pero mas de eso toca colocar nombres mas dicientes
+
+-----------------------------------
+Seccion 8 quieries - fechas, intervalos y funciones sobre fechas
+- Intervalos
+- Generar intervalos
+- Operadores con fechas
+- Funciones de fechas
+- Cláusula CASE WHEN
+- Diferencia entre fechas y años
+- Extraer segmentos de la fecha
+
+Notas:
+- Forma simplificado de postgres para hacer consultas:
+    SELECT
+        max(hire_date) AS mas_nuevo,
+        min(hire_date) AS primer_empleado
+    FROM
+        employees;
+
+-----------------------------------
+Seccion 9 generacion de llaves primarias
+- SERIAL
+- Identity
+- Llave primaria compuesta
+- UUIDs ---> muy util para generar identificadores unicos
+- Secuencias personalizadas
+
+Notas:
+- primero hay que crear el diagrama entidad relacion antes de codificar la base de datos
+
+-----------------------------------
+Seccion 10 Diseño de bases de datos - Medium
+- Programas para diseñar bases de datos
+- Exportar diagramas a PostgresSQL y otros
+- Crear relaciones de forma visual
+- Tipos de datos
+- Identities
+- Estructuras
+- Consultas posibles
+- Diversas funcionalidades necesarias
+
+Notas:
+- Las tablas en el diagrama tambien se llama entidades
+- Se recomienda crear los campos de las tablas con guiones bajos y en minusculas
+- Hay muchos software para crear diagramas, buscar que tambien pueda importar una base de datos con el diagrama
+- En el curso se usa https://dbdiagram.io/home los diagramas se crean por codigo pero visualmente esta bien y se exporta para construir una 
+    bae de datos
+- El curso hace una base de datos similar al que se hace en https://medium.com/coding-blocks/creating-user-database-and-adding-access-on-postgresql-8bfcd2f4a91e
+
+-----------------------------------
+Seccion 11 Ejercicios con base de datos de medium - Intro Funciones
+1. Practicar queries con la base de datos
+2. Realizar queries un poco más complejos
+
+Aquí tendremos en un uso aplicado y real, dos funciones propias de PostgreSQL, como son el json_agg y el json_build_object, las cuales ayudarán mucho cuando queramos crear cierto tipo de objeto json para alguna tarea en específico.
+
+Desafortunadamente, eso hará que tengamos una función medio complicada, pero lo resolveremos creando una función personalizada que resumirá el query enormemente.
+
+
+Notas:
+- json_agg: junta las lineas y crea como una tupla
+- json_build_object: crea un objeto 
+- 
+
+-----------------------------------
+Seccion 12 Diseño de bases de datos - Ejercicios
+Esta es una sección en la cual quiero que hablemos un poco sobre buenas practicas y estándares en cuanto a nombres de tablas, vistas y demás elementos de la base de datos.
+
+También realizaremos un par de ejercicios adicionales para practicar y reforzar el diseño de bases de datos.
+
+Al final, también leeremos un diagrama entidad-relación para que podamos comprender rápidamente cómo realizar algo similar a la estructura que nos funcionaría para crear algo como Airbnb, con este ejercicio espero que vean el beneficio directo de tener un diagrama de este tipo y el valor que tiene para nuevos miembros y nosotros mismos.
+
+
+Notas:
+- Tener claro la intención de la base de datos
+- Minimizar redundancia
+- Proteger la precision
+- Ser accesible
+- Cumplir expectativas
+- Investigar de diseños similares
+- Mantenerla simple
+- Usar estandarizacion
+- Considerar futuras modificaciones
+- Mantener deuda tecnica a raya
+- Normalizar la data, evitar redundancia de datos
+- Diseño a largo plazo
+- Crea documentos y diagramas
+- Prueba tu diseño
+- No usar abreviaturas, hay excepciones
+- Nombres en tablas en singular
+- No reinvetar la rueda
+- Reglas, checks, llaves, indices para evitar basura hasta donde sea posible
+- Prioridad la privacidad de la data, la data es lo mas importante para la empresa
+- Nombres en ingles y evitar caracteres especiales
+- Todo en minusculas y sin espacios
+- Bases de datos en su propio servidor
+- Mantener modelado de versiones
+- No confiar en identificadores de terceros
+- Difinir llaves foraneas y relaciones
+- Si el esquema es muy grande, particionalo
+- Evita nombres reservados como "user" "table" "create"
+- Los nombres de tablas y campos viviran mas que las aplicaciones
+- La base de datos gobierna sobre los demás
+- Relaciones en singular. Tablas, vistas y cualquier relacion en singular
+- Si ya hay una estructura creada, entonces seguir esas Reglas
+- No mezclemos idelogias si no pensamos cambiar todos
+- Los triggers ayudan que la tabla tenga lo que deseamos, son efectos que hacen algo cuando algo cambia en la base de datos
+- Se puede asignar enums en el tipo de datos del campo de la tabla
+- 
+
+-----------------------------------
+Seccion 13 Vistas, Vistas materializadas y common table expression
+Esta sección tiene por objetivo aprender sobre dos temas principales que a su vez, tienen variaciones:
+
+- Vistas: Vistas Materializadas
+- CTE - Common Table Expressions: CTE - Recursivos
+
+Es una sección que puede sentirse algo complicada, pero los ejemplo que realizaremos tienen por objetivo aprender a trabajar con ellos de una forma simple.
+
+Lo que esperaría, es que sepan encontrar cuándo un problema se puede resolver con un query recursivo y cuando se puede hacer sin recursividad para la facilidad de lectura.
+
+
+Notas:
+- Copiar pg-curso-sql-fin-seccion-16\clases\dbdiagramIO\Medium v1\medium-database-01 y pegarlo en pg-curso-sql-fin-seccion-16\pgadmin\storage\alumno_google.com\medium-database-01
+-  Abrir pgAdming y crear nuevas base de datos llamada medium, clic derecho, restore, seleccionar el archivo que pegamos, save, restore y listo
+- Para trabajar en tablePlus, hay que crear una nueva conexion apuntando a la base de datos medium
+- Las vistas son para reutilizar las consultas complejas y no tener que escribir todo de nuevo
+- Las vistas pueden tener un impacto significativo en rendimiento
+- Las vistas materializadas guardan el estado de un punto de la base de datos, se pueden refrescar para actualizar su informacion
+
+-----------------------------------
+Seccion 14 funciones personalizadas
+Puntualmente veremos:
+- Crear y reemplazar funciones
+- Argumentos y tipos
+- Diferentes sintaxis de cómo crearlas
+- Valores de queries dentro de variables
+- Registros completos hacia variables
+- Uso de variables
+- Cálculos
+- Retorno
+- Excepciones
+- Condiciones
+
+Es básicamente plpgsql lo que usaremos de lenguaje para crear estas funciones, lo bueno es que es muy similar a un lenguaje de programación tradicional, que se use de forma estructurado.
+
+
+-----------------------------------
+Seccion 15 stored procedures o procesos almacenados
+Puntualmente veremos:
+- ¿Cómo escribirlos?
+- Sintaxis
+- Variables
+- Argumentos
+- Commit y Rollback
+- Raise notice
+- Llamado de funciones dentro de procedimientos
+
+Notas:
+-  no necesariamente deben regresar algo como otras funciones
+
+-----------------------------------
+Seccion 16 Triggers + Funciones + procedimientos
+Esta sección está hecha para reforzar los conocimientos sobre:
+- Funciones
+- Procedimientos almacenados
+- Queries
+Pero idealmente queremos disparar ("trigger") una función (procedimiento almacenado o función) cuando algo sucede, cuando un campo se actualiza, cuando un registro se elimina.
+
+Y básicamente es lo mismo que hemos hecho hasta el momento, pero añadiendo un poco de sintaxis adicional.
+
+También como un pequeño bonus, les enseñaré como instalar una extensión para encriptar y validar contraseñas directamente en Postgresql.
+
+
+
+Notas:
+- Algunos lo conocen como observables
+- Se puede encriptar la contraseña desde la base de datos
+- 
+
+

@@ -1,0 +1,82 @@
+En un stack con PostgreSQL + Node/NestJS, la decisión de usar funciones, triggers, vistas, constraints, etc., depende mucho del tipo de aplicación, equipo y arquitectura. Te resumo los enfoques:
+
+🔹 Cuándo apoyarse más en PostgreSQL
+
+Postgres es un motor muy poderoso y no solo una "caja para guardar datos". Es conveniente usar sus capacidades cuando:
+
+Reglas de negocio críticas y transversales
+Ej: asegurarte de que nunca se inserte un pago negativo, mantener integridad de saldos, control de inventario.
+→ Aquí conviene usar constraints, triggers o funciones para garantizar que, incluso si el backend falla o alguien mete datos directo por SQL, la integridad se respete.
+
+Procesos cercanos a los datos
+Ej: cálculos masivos, agregaciones complejas, validaciones que dependen de muchas filas.
+→ Mejor hacerlos en stored procedures o funciones SQL porque evitas sacar toneladas de datos al backend.
+
+Auditoría o logging
+Ej: triggers que registran quién modificó un registro, con timestamp, en una tabla de auditoría.
+
+Tareas periódicas / mantenimientos
+Postgres con pg_cron o triggers puede automatizar limpiezas, actualizaciones de caché, etc.
+
+🔹 Cuándo dejarlo al backend (Node/Nest)
+
+Hay cosas que son más prácticas y mantenibles en la capa de aplicación:
+
+Reglas de negocio que cambian seguido
+Ej: lógica de descuentos, reglas de visibilidad de usuarios, validaciones condicionales.
+→ Mejor tenerlo en el backend, donde el equipo frontend/backend puede cambiarlo con un despliegue normal.
+
+Orquestación de múltiples servicios
+Si tu app consume APIs externas además de Postgres, la lógica debe vivir en Node/Nest, no en la BD.
+
+Manejo de errores y UX
+Validaciones que deben devolver mensajes claros al usuario (ej: "El email ya está en uso").
+→ Más fácil y flexible desde el backend que interpretando errores SQL.
+
+Escalabilidad horizontal
+Si tu aplicación crece y decides migrar a microservicios o cambiar de motor, dependencias fuertes de funciones/triggers en Postgres pueden atarte.
+
+🔹 Buenas prácticas recomendadas
+
+Integridad básica → siempre en la DB
+(keys, constraints, unique, not null, check simples).
+Eso nunca lo dejes solo al backend.
+
+Reglas de negocio cambiantes → backend
+Node/Nest debe ser el "orquestador".
+
+Procesos críticos y pesados → Postgres
+Para eficiencia y consistencia.
+
+👉 En resumen:
+
+Usa Postgres como guardián de la integridad y eficiencia.
+
+Usa Node/Nest como cerebro de reglas de negocio y experiencia de usuario.
+
+¿Quieres que te arme una tabla comparativa "qué va en Postgres vs qué va en el backend" para que la tengas como guía rápida?
+
+Tú dijiste:
+si
+
+Perfecto 🚀 aquí te dejo la tabla comparativa rápida entre Postgres y Backend (Node/Nest):
+
+📌 Qué va en Postgres vs Backend
+| Caso / Requisito                                                                                          | Mejor en **Postgres** 🐘                                                 | Mejor en **Backend (Node/Nest)** ⚡                                         |
+| --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------------------------------------------------------------------------- |
+| **Integridad básica** (FK, PK, UNIQUE, NOT NULL, CHECK simples)                                           | ✅ Siempre aquí. Garantiza consistencia de datos aunque falle el backend. | ❌ No es suficiente depender solo de validaciones en backend.               |
+| **Reglas de negocio críticas e inmutables** (ej: no permitir saldo negativo, stock < 0, fechas inválidas) | ✅ Triggers o constraints para que nunca entren datos inválidos.          | Puede duplicar validación, pero la BD debe ser la última línea de defensa. |
+| **Procesos pesados de datos** (agregaciones, cálculos sobre millones de filas, estadísticas)              | ✅ Funciones SQL, CTEs, views materializadas → más rápido y eficiente.    | ❌ Sacar millones de filas al backend es ineficiente.                       |
+| **Auditoría y logging interno** (quién insertó/modificó, timestamps, versiones)                           | ✅ Triggers de auditoría o `created_at/updated_at` con defaults.          | ❌ El backend puede complementar, pero la auditoría crítica es mejor en DB. |
+| **Mantenimiento periódico** (limpiezas, archivado, actualizaciones automáticas)                           | ✅ `pg_cron`, triggers, funciones.                                        | ❌ Orquestación mejor en backend si involucra varios sistemas.              |
+| **Reglas de negocio que cambian seguido** (ej: descuentos, impuestos, roles dinámicos)                    | ❌ Difícil de mantener en DB, cada cambio requiere migración.             | ✅ Lógica en Nest, fácil de versionar y desplegar.                          |
+| **Validaciones con feedback al usuario** (ej: "El email ya existe", "La contraseña es débil")             | ❌ Postgres solo lanza error genérico.                                    | ✅ Backend puede dar mensajes claros y personalizados.                      |
+| **Orquestación de servicios** (ej: integrar API externas, procesar pagos, flujos multi-sistema)           | ❌ DB no debe hablar con APIs externas.                                   | ✅ Backend es el integrador natural.                                        |
+| **Escalabilidad** (múltiples microservicios, posibilidad de cambiar motor de DB)                          | ❌ Mucha lógica en DB genera dependencia fuerte.                          | ✅ Mantener reglas en backend favorece migraciones y microservicios.        |
+
+
+🔑 Regla de oro:
+
+Lo que es integridad de datos → DB (Postgres)
+
+Lo que es experiencia de negocio y usuario → Backend (Node/Nest)
